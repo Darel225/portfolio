@@ -1,0 +1,501 @@
+/* ====================================
+   RESET ET CONFIGURATION DE BASE
+   ==================================== */
+
+/* Reset CSS simple pour uniformiser l'affichage */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variables CSS pour faciliter la maintenance et la cohérence */
+:root {
+    /* Palette de couleurs professionnelle et moderne */
+    --color-primary: #2563eb;        /* Bleu principal */
+    --color-primary-dark: #1e40af;   /* Bleu foncé pour hover */
+    --color-secondary: #0f172a;      /* Gris très foncé (presque noir) */
+    --color-text: #334155;           /* Gris pour le texte */
+    --color-text-light: #64748b;     /* Gris clair pour texte secondaire */
+    --color-background: #ffffff;     /* Blanc */
+    --color-background-alt: #f8fafc; /* Gris très clair pour sections alternées */
+    --color-border: #e2e8f0;         /* Bordure subtile */
+    
+    /* Typographie */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    /* Espacements standardisés */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 4rem;
+    
+    /* Transitions fluides */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    
+    /* Ombres subtiles */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Configuration de base du body */
+body {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    overflow-x: hidden; /* Évite le défilement horizontal */
+}
+
+/* Scroll fluide pour les ancres */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Container réutilisable pour centrer le contenu */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* ====================================
+   EN-TÊTE ET NAVIGATION
+   ==================================== */
+
+.header {
+    background-color: var(--color-background);
+    box-shadow: var(--shadow-sm);
+    position: sticky; /* Navigation fixe en haut lors du scroll */
+    top: 0;
+    z-index: 1000;
+    padding: var(--spacing-sm) 0;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    transition: color var(--transition-fast);
+    position: relative;
+}
+
+/* Effet de soulignement au hover */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width var(--transition-normal);
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ====================================
+   SECTION HERO (INTRODUCTION)
+   ==================================== */
+
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-greeting {
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-light);
+    margin-bottom: var(--spacing-xs);
+    opacity: 0.95;
+}
+
+.hero-name {
+    font-size: 3.5rem;
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -1px;
+}
+
+.hero-title {
+    font-size: 1.3rem;
+    font-weight: var(--font-weight-regular);
+    margin-bottom: var(--spacing-xs);
+    opacity: 0.9;
+}
+
+.hero-location {
+    font-size: 1.1rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.85;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: white;
+    color: var(--color-primary);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-md);
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ====================================
+   SECTIONS GÉNÉRALES
+   ==================================== */
+
+.section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-secondary);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+}
+
+/* Ligne décorative sous le titre */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--color-primary);
+    margin: var(--spacing-sm) auto 0;
+    border-radius: 2px;
+}
+
+/* ====================================
+   SECTION À PROPOS
+   ==================================== */
+
+.about {
+    background-color: var(--color-background-alt);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: start;
+}
+
+.about-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.intro-text {
+    font-size: 1.15rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.about-text p {
+    margin-bottom: var(--spacing-sm);
+}
+
+.about-text strong {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Compétences avec barres de progression */
+.skills {
+    background-color: white;
+    padding: var(--spacing-md);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+.skills-title {
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    font-weight: var(--font-weight-semibold);
+}
+
+.skill-item {
+    margin-bottom: var(--spacing-md);
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xs);
+}
+
+.skill-name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+.skill-percentage {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.skill-bar {
+    height: 10px;
+    background-color: var(--color-background-alt);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
+    border-radius: 10px;
+    width: 0; /* Initialement à 0, animé via JavaScript */
+    transition: width 1.5s ease-out;
+}
+
+/* ====================================
+   SECTION PASSION
+   ==================================== */
+
+.passion {
+    background-color: var(--color-background);
+}
+
+.passion-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto var(--spacing-lg);
+    font-size: 1.1rem;
+    color: var(--color-text);
+}
+
+.passion-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.passion-card {
+    background-color: var(--color-background-alt);
+    padding: var(--spacing-md);
+    border-radius: 12px;
+    border: 2px solid var(--color-border);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+/* Effet au survol des cartes */
+.passion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.card-title {
+    font-size: 1.4rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.card-text {
+    color: var(--color-text-light);
+    line-height: 1.7;
+}
+
+/* Citation */
+.passion-quote {
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-left: 5px solid var(--color-primary-dark);
+    font-size: 1.2rem;
+    font-style: italic;
+    text-align: center;
+    border-radius: 8px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.quote-author {
+    display: block;
+    margin-top: var(--spacing-sm);
+    font-size: 0.95rem;
+    font-style: normal;
+    opacity: 0.9;
+}
+
+/* ====================================
+   SECTION CONTACT
+   ==================================== */
+
+.contact {
+    background-color: var(--color-background-alt);
+}
+
+.contact-content {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.contact-text {
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.8;
+}
+
+.contact-links {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 0.9rem 1.8rem;
+    background-color: var(--color-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-button:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ====================================
+   PIED DE PAGE
+   ==================================== */
+
+.footer {
+    background-color: var(--color-secondary);
+    color: white;
+    padding: var(--spacing-md) 0;
+    text-align: center;
+}
+
+.footer-text {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-note {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* ====================================
+   RESPONSIVE DESIGN (Mobile First)
+   ==================================== */
+
+/* Tablettes et écrans moyens */
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+    }
+    
+    .hero-name {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .nav-list {
+        gap: var(--spacing-sm);
+    }
+    
+    .passion-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Petits mobiles */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    .hero-name {
+        font-size: 2rem;
+    }
+    
+    .nav {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        text-align: center;
+    }
+}
